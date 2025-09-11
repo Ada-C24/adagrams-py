@@ -1,6 +1,7 @@
 import pytest
 
 from adagrams.game import draw_letters
+from adagrams.game import build_draw_pool
 
 LETTER_POOL = {
     'A': 9, 
