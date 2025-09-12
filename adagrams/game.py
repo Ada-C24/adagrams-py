@@ -10,14 +10,81 @@ def draw_letters():
     return(hand)
 
 def uses_available_letters(word, letter_bank):
-    pass
+    uppercase_word = word.upper()
+    if not set(uppercase_word).issubset(letter_bank):
+        return False
+    
+    copy_letter_bank = letter_bank.copy()
+    for letter in uppercase_word:
+        if letter in copy_letter_bank:
+            copy_letter_bank.remove(letter)
+        else:
+            return False
+    return True
 
 def score_word(word):
-    pass
+    if not word:
+        return 0
+    score_total = 0
+    if len(word) > 6:
+        score_total = 8
+    SCORE_LIST = {
+        ("A", "E", "I", "O", "U", "L", "N", "R", "S", "T"): 1,
+        ("D", "G"): 2,
+        ("B", "C", "M", "P"): 3,
+        ("F", "H", "V", "W", "Y"): 4,
+        ("K"): 5,
+        ("J", "X"): 8,
+        ("Q", "Z"): 10,
+        }
+    uppercase_word = word.upper()
+    for score_letter, points in SCORE_LIST.items():
+        scoreable_letters = set(uppercase_word) & set(score_letter)
+        if scoreable_letters:
+            for each in scoreable_letters:
+                num_found = uppercase_word.count(each)
+                score_total += points * num_found
+    return score_total
 
 def get_highest_word_score(word_list):
-    pass
+    
+    winner_score = get_winners_list(word_list)
+    winners_list = winner_score[0]
+    top_score = winner_score[1]
+    winner = winners_list[0]
 
+    if len(winners_list) > 1:
+        winner = do_tiebreak(winners_list)
+
+    return winner, top_score
+
+def do_tiebreak(tied_words):
+    longest = []
+    shortest = tied_words[0]
+    for each in tied_words:
+        length = len(each)
+        if length == 10:
+            longest.append(each)
+        if length < len(shortest):
+            shortest = each
+    if longest:
+        return longest[0]
+    else:
+        return shortest
+
+def get_winners_list(words):
+    scoreboard = {}
+    high_score = 0
+    for each in words:
+        score = score_word(each)
+        if not scoreboard.get(score):
+            scoreboard[score] = [each]
+        else:
+            scoreboard[score].append(each)
+        if score > high_score:
+            high_score = score
+
+    return scoreboard[high_score], high_score
 def build_draw_pool():
     LETTER_POOL = {
     'A': 9, 

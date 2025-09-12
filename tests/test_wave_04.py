@@ -1,4 +1,4 @@
-from adagrams.game import score_word, get_highest_word_score
+from adagrams.game import score_word, get_highest_word_score, do_tiebreak, get_winners_list
 
 def test_get_highest_word_score_accurate():
     # Arrange
