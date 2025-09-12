@@ -57,28 +57,21 @@ def get_highest_word_score(word_list):
 
     for word in word_list:
         score = score_word(word)
-        print("test0: ", highest_score_word, highest_score)
 
         if score > highest_score :
             highest_score_word = word
-            highest_score  = score
-            print("test1: ", highest_score_word, highest_score)    
+            highest_score  = score   
     
-        
-        
         elif score == highest_score :
-            
-            if len(word) < len(highest_score_word):
+            if len(word) == 10 and len(highest_score_word) != 10:
                 highest_score_word = word
                 highest_score  = score
-                print("test2: ", highest_score_word, highest_score)
-            
-            elif len(word) == 10:
+
+            elif len(word) < len(highest_score_word) and len(highest_score_word) != 10:
                 highest_score_word = word
                 highest_score  = score
-                print("test3: ", highest_score_word, highest_score) 
-                
-            if len(word) == len(highest_score_word):
+
+            elif len(word) == 10 and len(highest_score_word) == 10:
                 continue
-        
+                
     return (highest_score_word, highest_score )
