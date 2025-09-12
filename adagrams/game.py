@@ -8,7 +8,7 @@ LETTER_POOL = {
 }
 
 def draw_letters():
-    
+
     # A temporary pool built from LETTER_POOL counts
     pool = []
     for letter, quantity in LETTER_POOL.items():
@@ -23,7 +23,16 @@ def draw_letters():
     return hand
 
 def uses_available_letters(word, letter_bank):
-    pass
+    hand = letter_bank.copy()
+
+    for char in word.upper():
+        if char in hand:
+            idx = hand.index(char)
+            hand.pop(idx)
+        else:
+            return False
+    
+    return True
 
 def score_word(word):
     pass
