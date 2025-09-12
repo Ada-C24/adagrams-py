@@ -23,7 +23,10 @@ def draw_letters():
     return hand
 
 def uses_available_letters(word, letter_bank):
-    hand = letter_bank.copy()
+    hand = []
+
+    for item in letter_bank:
+        hand.append(item)
 
     for char in word.upper():
         if char in hand:
