@@ -5,7 +5,7 @@ def draw_letters():
     draw_pool = build_draw_pool()
     hand = []
     for i in range(hand_length):
-        random_num = randint( 0, len(draw_pool)-1)
+        random_num = randint( 0, len(draw_pool) - 1)
         hand.append(draw_pool.pop(random_num))
     return(hand)
 
@@ -13,7 +13,6 @@ def uses_available_letters(word, letter_bank):
     uppercase_word = word.upper()
     if not set(uppercase_word).issubset(letter_bank):
         return False
-    
     copy_letter_bank = letter_bank.copy()
     for letter in uppercase_word:
         if letter in copy_letter_bank:
@@ -47,7 +46,6 @@ def score_word(word):
     return score_total
 
 def get_highest_word_score(word_list):
-    
     winner_score = get_winners_list(word_list)
     winners_list = winner_score[0]
     top_score = winner_score[1]
@@ -59,32 +57,31 @@ def get_highest_word_score(word_list):
     return winner, top_score
 
 def do_tiebreak(tied_words):
-    longest = []
+    longest = ''
     shortest = tied_words[0]
     for each in tied_words:
         length = len(each)
-        if length == 10:
-            longest.append(each)
+        if length == 10 and not longest:
+            longest = each
         if length < len(shortest):
             shortest = each
     if longest:
-        return longest[0]
+        return longest
     else:
         return shortest
 
 def get_winners_list(words):
-    scoreboard = {}
+    winners = []
     high_score = 0
     for each in words:
         score = score_word(each)
-        if not scoreboard.get(score):
-            scoreboard[score] = [each]
-        else:
-            scoreboard[score].append(each)
         if score > high_score:
             high_score = score
+            winners = [each]
+        elif score == high_score:
+            winners.append(each)
+    return winners, high_score
 
-    return scoreboard[high_score], high_score
 def build_draw_pool():
     LETTER_POOL = {
     'A': 9, 
