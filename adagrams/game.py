@@ -27,28 +27,44 @@ def score_word(word):
     score_total = 0
     if len(word) > 6:
         score_total = 8
+
     SCORE_LIST = {
-        ("A", "E", "I", "O", "U", "L", "N", "R", "S", "T"): 1,
-        ("D", "G"): 2,
-        ("B", "C", "M", "P"): 3,
-        ("F", "H", "V", "W", "Y"): 4,
-        ("K"): 5,
-        ("J", "X"): 8,
-        ("Q", "Z"): 10,
+        'A': 1, 
+        'E': 1, 
+        'I': 1, 
+        'O': 1, 
+        'U': 1, 
+        'L': 1, 
+        'N': 1, 
+        'R': 1, 
+        'S': 1, 
+        'T': 1, 
+        'D': 2, 
+        'G': 2, 
+        'B': 3, 
+        'C': 3, 
+        'M': 3, 
+        'P': 3, 
+        'F': 4, 
+        'H': 4, 
+        'V': 4, 
+        'W': 4, 
+        'Y': 4, 
+        'K': 5, 
+        'J': 8, 
+        'X': 8, 
+        'Q': 10, 
+        'Z': 10
         }
+    
     uppercase_word = word.upper()
-    for score_letter, points in SCORE_LIST.items():
-        scoreable_letters = set(uppercase_word) & set(score_letter)
-        if scoreable_letters:
-            for each in scoreable_letters:
-                num_found = uppercase_word.count(each)
-                score_total += points * num_found
+    for letter in uppercase_word:
+        score_total += SCORE_LIST[letter]
+
     return score_total
 
 def get_highest_word_score(word_list):
-    winner_score = get_winners_list(word_list)
-    winners_list = winner_score[0]
-    top_score = winner_score[1]
+    winners_list, top_score = get_winners_list(word_list)
     winner = winners_list[0]
 
     if len(winners_list) > 1:
@@ -56,31 +72,27 @@ def get_highest_word_score(word_list):
 
     return winner, top_score
 
-def do_tiebreak(tied_words):
-    longest = ''
-    shortest = tied_words[0]
-    for each in tied_words:
+def do_tiebreak(winners_list):
+    shortest = winners_list[0]
+    for each in winners_list:
         length = len(each)
-        if length == 10 and not longest:
-            longest = each
+        if length == 10:
+            return each
         if length < len(shortest):
             shortest = each
-    if longest:
-        return longest
-    else:
-        return shortest
+    return shortest
 
-def get_winners_list(words):
+def get_winners_list(word_list):
     winners = []
-    high_score = 0
-    for each in words:
+    top_score = 0
+    for each in word_list:
         score = score_word(each)
-        if score > high_score:
-            high_score = score
+        if score > top_score:
+            top_score = score
             winners = [each]
-        elif score == high_score:
+        elif score == top_score:
             winners.append(each)
-    return winners, high_score
+    return winners, top_score
 
 def build_draw_pool():
     LETTER_POOL = {
