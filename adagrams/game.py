@@ -1,10 +1,90 @@
+# do not alter this line
 from random import randint
 
+LETTER_POOL = {
+    'A': 9, 
+    'B': 2, 
+    'C': 2, 
+    'D': 4, 
+    'E': 12, 
+    'F': 2, 
+    'G': 3, 
+    'H': 2, 
+    'I': 9, 
+    'J': 1, 
+    'K': 1, 
+    'L': 4, 
+    'M': 2, 
+    'N': 6, 
+    'O': 8, 
+    'P': 2, 
+    'Q': 1, 
+    'R': 6, 
+    'S': 4, 
+    'T': 6, 
+    'U': 4, 
+    'V': 2, 
+    'W': 2, 
+    'X': 1, 
+    'Y': 2, 
+    'Z': 1
+}
+
 def draw_letters():
-    pass
+    # first have to make list showing every letters
+    # V:2 is VV    T:6 is TTTTTT
+    # this is the opposite of the DNA Activity
+    # from the Debugging Continued on Learn
+
+    #create a list of all letters
+    # create an empty list
+    letter_list = []
+    # for each letter inside the pool
+    for letter in LETTER_POOL:
+        # for each time the letter shows up how many times
+        # use range to make the a apperas 9 times, etc
+        for i in range(LETTER_POOL[letter]):
+            letter_list.append(letter)
+    # print (letter_list)
+
+
+
+# def get_song_list(karaoke_queue):
+#     song_list = []
+#     for song_dic in karaoke_queue.values():
+#         for key in song_dic:
+#             song_list.append(key)
+#     return song_list
+
+
+
+    # draw 10 random letters
+    # creates an empty list to store the 10 randow letters
+    hand_of_ten_letters = []
+    # will draw 10 letters
+    for i in range(10):
+        # create a variable to store the values
+        # it will be chose by the randint function, 
+        # which is imported above
+        # use len()-1 to go through the letter list that we created above
+        # -1 because index starts at 0, and the last letter needs to -1
+        index = randint(0, len(letter_list)-1)
+        # append the letteres to a list
+        hand_of_ten_letters.append(letter_list[index])
+    return hand_of_ten_letters
+
+
+        # example for DNA activity with Degugger Continued on Learn
+        # for index in range(1, len(strand)):
+        #     new_entry = strand[index - 1] + count
+        #     encoding.append(new_entry)
+        #     count = 1
+
+
+
 
 def uses_available_letters(word, letter_bank):
-    pass
+    word = hand_of_ten_letter
 
 def score_word(word):
     pass
