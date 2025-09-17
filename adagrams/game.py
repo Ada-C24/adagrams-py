@@ -82,9 +82,26 @@ def draw_letters():
 
 
 
-
+# word is user input, is a string
+# the letter_bank is what we created in wave 1 
 def uses_available_letters(word, letter_bank):
-    word = hand_of_ten_letter
+    for letter in word:
+        # if the word use a letter in the 10 letters
+        # we take it off the letter bank
+        if letter in letter_bank:
+            letter_bank.remove(letter)
+        # if the letter is used up
+        else: 
+            return False
+    # if the letter is there, we use it, took it off the list
+    # if the letter is not there, means we used it already, not on the list
+    # then we continue to loop through the 10 letters 
+    return True
+
+
+
+
+
 
 def score_word(word):
     pass
