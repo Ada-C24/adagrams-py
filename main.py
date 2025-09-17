@@ -2,15 +2,15 @@ import sys
 from adagrams.ui_helper import *
 from adagrams.game import draw_letters, uses_available_letters, score_word, get_highest_word_score
 
-#to test wave 1
+# to test wave 1
 # draw 10 random letter from the list we created
 
-# print(draw_letters())
+print(draw_letters())
 
 # to test wave 2
-# word = "APKW"
-# letter_bank = ["A", "P", "K", "A", "E", "F", "W", "H", "F", "Q"]
-# print(uses_available_letters(word, letter_bank))
+word = "APKW"
+letter_bank = ["A", "P", "K", "A", "E", "F", "W", "H", "F", "Q"]
+print(uses_available_letters(word, letter_bank))
 
 def wave_1_run_game():
     display_welcome_message()

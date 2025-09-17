@@ -70,7 +70,7 @@ def draw_letters():
         # -1 because index starts at 0, and the last letter needs to -1
         index = randint(0, len(letter_list)-1)
         # append the letteres to a list
-        hand_of_ten_letters.append(letter_list[index])
+        hand_of_ten_letters.append(letter_list.pop(index))
     return hand_of_ten_letters
 
 
@@ -85,11 +85,15 @@ def draw_letters():
 # word is user input, is a string
 # the letter_bank is what we created in wave 1 
 def uses_available_letters(word, letter_bank):
+    word = word.upper()
+    letter_bank_copy = letter_bank.copy()
+
+
     for letter in word:
         # if the word use a letter in the 10 letters
         # we take it off the letter bank
-        if letter in letter_bank:
-            letter_bank.remove(letter)
+        if letter in letter_bank_copy:
+            letter_bank_copy.remove(letter)
         # if the letter is used up
         else: 
             return False
@@ -105,6 +109,11 @@ def uses_available_letters(word, letter_bank):
 
 def score_word(word):
     pass
+
+
+
+
+
 
 def get_highest_word_score(word_list):
     pass
