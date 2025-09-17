@@ -69,8 +69,10 @@ def draw_letters():
         # use len()-1 to go through the letter list that we created above
         # -1 because index starts at 0, and the last letter needs to -1
         index = randint(0, len(letter_list)-1)
-        # append the letteres to a list
+        # append the letters to the 10 letters list
+        # and take it off the list
         hand_of_ten_letters.append(letter_list.pop(index))
+        
     return hand_of_ten_letters
 
 
