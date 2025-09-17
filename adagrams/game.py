@@ -30,6 +30,37 @@ LETTER_POOL = {
     'Z': 1
 }
 
+SCORE_CHART = {
+    'A': 1, 
+    'B': 3, 
+    'C': 3, 
+    'D': 2, 
+    'E': 1, 
+    'F': 4, 
+    'G': 2, 
+    'H': 4, 
+    'I': 1, 
+    'J': 8, 
+    'K': 5, 
+    'L': 1, 
+    'M': 3, 
+    'N': 1, 
+    'O': 1, 
+    'P': 3, 
+    'Q': 10, 
+    'R': 1, 
+    'S': 1, 
+    'T': 1, 
+    'U': 1, 
+    'V': 4, 
+    'W': 4, 
+    'X': 8, 
+    'Y': 4, 
+    'Z': 10
+}
+
+
+
 def draw_letters():
     # first have to make list showing every letters
     # V:2 is VV    T:6 is TTTTTT
@@ -110,12 +141,52 @@ def uses_available_letters(word, letter_bank):
 
 
 def score_word(word):
-    pass
+    word = word.upper()
+    # create an empty list to store variables
+    add_score = 0
 
+    # for i in user input word
+    for letter in word:
+        # if the i is inside the our dic with the points
+        if letter in SCORE_CHART:
+            # we will add the value, which is the points together
+            add_score += SCORE_CHART[letter]
+    # if the word length is 7, 8, 9, 10
+    # we give additional 8 points 
+    if 7 <= len(word) <= 10:
+        add_score += 8
+    return add_score
 
 
 
 
 
 def get_highest_word_score(word_list):
-    pass
+    # a string of word
+    highest_score_word = ""
+    # the score of that word
+    highest_score = 0
+
+    for word in word_list:
+        score = score_word(word)
+    
+        if score > highest_score:
+            highest_score = score
+            highest_score_word = word
+        elif score == highest_score:
+            # if the highest score word does not have 10 letter
+            # the wold that has 10 letter will become the highest_score_word
+            # and all these based on the elif statement that the score has to be equal 
+            if len(highest_score_word) != 10 and len(word) == 10:
+                highest_score_word = word
+            
+            # this is again based on the elif statement on line 176, the score is the same
+            # if both words are not 10 letters, the shorter one wins
+            elif len(highest_score_word) != 10 and len(word) != 10:
+                if len(word) < len(highest_score_word):
+                    # if there is a new word that is shorter than the highest_score_word
+                    # we set it the new highest_score_word
+                    highest_score_word = word
+    # this will return the first one in the list, if everything is the same
+    # as it loop through the list 
+    return (highest_score_word, highest_score)
