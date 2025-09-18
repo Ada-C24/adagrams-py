@@ -116,7 +116,8 @@ def draw_letters():
 
 
 # word is user input, is a string
-# the letter_bank is what we created in wave 1 
+# the letter_bank is what we created in wave 1
+# compare the two 
 def uses_available_letters(word, letter_bank):
     word = word.upper()
     letter_bank_copy = letter_bank.copy()
@@ -124,7 +125,7 @@ def uses_available_letters(word, letter_bank):
 
     for letter in word:
         # if the word use a letter in the 10 letters
-        # we take it off the letter bank
+        # we take it off the letter bank copy
         if letter in letter_bank_copy:
             letter_bank_copy.remove(letter)
         # if the letter is used up
@@ -136,6 +137,7 @@ def uses_available_letters(word, letter_bank):
     return True
 
 def score_word(word):
+    # make sure letters are uppercase 
     word = word.upper()
     # create an empty list to store variables
     add_score = 0
