@@ -1,5 +1,5 @@
 from random import randint
-# from tests.test_wave_01 import LETTER_POOL
+    # from tests.test_wave_01 import LETTER_POOL
 
 LETTER_POOL = {
     'A': 9,
@@ -34,9 +34,10 @@ def draw_letters():
     letter_pool_list = []
     for letter, count in LETTER_POOL.items():
         letter_pool_list.extend([letter] * count)
-    # transfer the dictionary to a 98 letters list to use random.randint
+        # transfer the dictionary to a 98 letters list to use random.randint
+
     draw_letter_pool = letter_pool_list.copy()
-    # make a copy list for poping letter to avoid draw a letter too many times
+    # make a copy list for poping letter to avoid draw a letter and hands repeatly
     # use index / .pop() use index
 
     draw_hand = []
@@ -48,38 +49,15 @@ def draw_letters():
 
     return draw_hand
 
-# def draw_letters():
 
-#     copied_dictionary = LETTER_POOL.copy()
 
-#     number_of_letter_in_pool = 0
-
-#     for letter, count in copied_dictionary.items():
-#         number_of_letter_in_pool += count
-
-#     drawed_letters = []
-
-#     ## draw 10 times
-#     for _ in range(10):
-#         random_integer = randint(1, number_of_letter_in_pool)
-
-#         # find the drawed letter
-#         for letter, count in copied_dictionary.items():
-#             if count < random_integer:
-#                 random_integer -= count
-#             else:
-#                 drawed_letters.append(letter)
-#                 copied_dictionary[letter] = count - 1
-#                 number_of_letter_in_pool -= 1
-#                 break
-
-#     return drawed_letters
-
-# letters = ["D", "O", "G", "X", "X", "X", "X", "X", "X", "X"]
-#     word = "DOG"
 def uses_available_letters(word, letter_bank):
+    # letters = ["D", "O", "G", "X", "X", "X", "X", "X", "X", "X"]
+    #     word = "DOG"
+    # convert it to dictionaries to mapping the word and letters
     uppercase_word = word.upper()
     check_word = {}
+
     for letter in uppercase_word:
         if letter in check_word:
             check_word[letter] += 1
@@ -87,12 +65,15 @@ def uses_available_letters(word, letter_bank):
             check_word[letter] = 1
 
     letter_freq = {}
+
     for letter in letter_bank:
         if letter in letter_freq:
             letter_freq[letter] += 1
         else:
             letter_freq[letter] = 1
 
+    # mapping1 : to see word(check_word) has the keys of letter_bank(letter_freq) or not, Not = False
+    # mapping2 : to see the num of letter in word is plenty or not, Not = False
     for letter, freq in check_word.items():
         if letter not in letter_freq or freq > letter_freq[letter]:
             return False
@@ -104,7 +85,8 @@ def score_word(word):
         return 0
 
     score = 0
-
+    # hardcode for score chart from README
+    # use it to get letters values(=scores)
     score_chart = {
         "A" : 1,
         "B" : 3,
@@ -147,16 +129,24 @@ def score_word(word):
 def get_highest_word_score(word_list):
 
     highest_scored_word = ("",0)
+    # use tuple as required
 
     for word in word_list :
         score = score_word(word)
-
+        # call function and use the return value
+        # comparing the scores to get the highest one
         if score > highest_scored_word[1]:
             highest_scored_word = (word, score)
+
         elif score == highest_scored_word[1]:
             if len(word) < 10 and len(highest_scored_word[0]) < 10 and len(word) < len(highest_scored_word[0]):
                 highest_scored_word = (word, score)
+                # tie_prefers_shorter_word
+                # has to be len < 10, since len >10 has priority
+                # ties_pick_shortest
+
             elif len(word) >= 10 and len(highest_scored_word[0]) < 10:
                 highest_scored_word = (word, score)
+                # tie_prefers_ten_letters
 
     return highest_scored_word
