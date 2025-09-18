@@ -135,11 +135,6 @@ def uses_available_letters(word, letter_bank):
     # then we continue to loop through the 10 letters 
     return True
 
-
-
-
-
-
 def score_word(word):
     word = word.upper()
     # create an empty list to store variables
@@ -156,10 +151,6 @@ def score_word(word):
     if 7 <= len(word) <= 10:
         add_score += 8
     return add_score
-
-
-
-
 
 def get_highest_word_score(word_list):
     # a string of word
