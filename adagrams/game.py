@@ -45,7 +45,7 @@ def draw_letters():
   
     letter_list = []
     player_hand = []
-    freq_list=[]
+    freq_list = []
 
     # loop to store the key and value of LETTER_POOL to separate list
     for key in LETTER_POOL:
@@ -94,7 +94,7 @@ def score_word(word):
     word = word.upper()
     sum_of_points = 0
     for letter in word:
-        for points,list_letter in SCORE_CHART.items():
+        for points, list_letter in SCORE_CHART.items():
             if letter in list_letter:
                 sum_of_points += points
     if len(word) >= 7:
@@ -120,7 +120,7 @@ def get_highest_word_score(word_list):
 
     max_score = 0 
     max_word = "" 
-    for word,score in total_score_chart.items():
+    for word, score in total_score_chart.items():
         if score > max_score :
             max_score = score
             max_word = word
@@ -132,6 +132,6 @@ def get_highest_word_score(word_list):
                 max_word = word
                 max_score = score
 
-    return max_word,max_score    
+    return max_word, max_score    
 
 
