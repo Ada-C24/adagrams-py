@@ -1,5 +1,5 @@
 from random import randint
-import random
+# import random
 
 LETTER_POOL = {
     1: 'A', 2: 'A', 3: 'A', 4: 'A', 5: 'A', 6: 'A', 7: 'A', 8: 'A', 9: 'A',
@@ -31,8 +31,8 @@ LETTER_POOL = {
 }
 
 MAX_HAND_SIZE = 10
-MIN_LETTER_OCCURANCE = 1
-MAX_LETTER_OCCURANCE = 100
+MIN_LETTER_OCCURANCE = 0
+MAX_LETTER_OCCURANCE = 98
 
 SCORE_CHART = {
     'A': 1, 'E': 1, 'I': 1, 'O': 1, 'U': 1,
@@ -46,15 +46,16 @@ SCORE_CHART = {
 }
 
 def draw_letters():
+    remaining_letters =[]
+    for i in range(1,99):
+        remaining_letters.append(LETTER_POOL[i])
     hand = []
     while len(hand) < MAX_HAND_SIZE:
-        hand.append(get_new_letter())
+        new_letter_value = randint(0, len(remaining_letters) -1)
+        new_letter = remaining_letters[new_letter_value] 
+        hand.append(new_letter)
+        remaining_letters.remove(new_letter)
     return hand
-
-def get_new_letter():
-    new_letter_value = random.randint(MIN_LETTER_OCCURANCE, MAX_LETTER_OCCURANCE)
-    new_letter = LETTER_POOL[new_letter_value]
-    return new_letter
 
 def uses_available_letters(word, letter_bank):
     word = capitalize_word(word)
@@ -67,8 +68,8 @@ def uses_available_letters(word, letter_bank):
             if word_letter_frequency[letter] > hand_letter_frequency[letter]:
                 return False
             else:
-                all_lettes_are_in_hand = True
-    return all_lettes_are_in_hand
+                all_letters_are_in_hand = True
+    return all_letters_are_in_hand
         
 def capitalize_word(word):
      word = word.upper()
@@ -108,7 +109,15 @@ def get_highest_word_score(word_list):
     score_pointer = 0
     for score in scores_list:
         current_score = score
-        if current_score > score_pointer:
+        if current_score == score_pointer:
+            if len(word_list[scores_list.index(score)]) == 10:
+                score_pointer = current_score
+            
+            elif len(word_list[scores_list.index(score)]) < len(word_list[scores_list.index(score_pointer)]):
+                score_pointer = score
+            else:
+                continue
+        elif current_score > score_pointer:
             score_pointer = current_score
         else:
             continue
@@ -119,65 +128,3 @@ def get_highest_word_score(word_list):
     # print(a_variable_that_shall_not_be_named)
     return winning_word_data
      
-
-
-
-
-
-
-
-
-
-
-
-
-# -----------------------Pseudocode_______________________
-    #   Wave 1
-# if the player has less than 10 tiles (the maximun allowed) in their hand 
-    # new_letter = get_new_letter() ***
-    # draw another tile ****
-    # draw another tile  and add the drawn tile to their hand 
-
-# the function to draw a new tile
-
-        # Wave 2 
-
-    # uses_available_letters
-    # for each letter in word:
-    #     if letter not in list:
-    #         return False 
-    # letter_bank = [R, I, I, T, T, Y, W, E, C, F] word = WITTY
-# def check_letter_frequency(letter_bank):
-#     letter_count = {}
-#     for letter in letter_bank:
-#         if letter not in letter_count:
-#             letter_count[letter] = 1
-#         else:
-#             letter_count[letter] += 1
-#     return letter_count
-
-
-    #    wave 3
-    # def score_word(word):
-    
-
-
-        #   wave 4
-
-    # def get_highest_word_score(word_list):
-    #     scores_list = [] 
-    #     for word in word_list:
-    #         total_score = score_word(word)
-    #         scores_list.append(total_score)
-    #     winning_word_data = a tuple
-    #     tuple[0] = word_list[highest score]
-    #     tuple[1] = highest score in scores_liss
-    #     return winning_word_data
-
-
-    #     a_variable_that_shall_not_be_named = {}
-    #     a_variable_that_shall_not_be_named[0] = word_list[0]
-        
-        
-
-# 
