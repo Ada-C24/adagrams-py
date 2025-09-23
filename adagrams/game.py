@@ -104,7 +104,7 @@ def get_highest_word_score(word_list):
         total_score = score_word(word)
         high_score_tuple = (word,total_score)
         scores_list.append(high_score_tuple) 
-    score_pointer = (word_list[0], score_word(word_list[0])) 
+    score_pointer = scores_list[0]
 
     for score in scores_list:
         current_score = score
@@ -112,6 +112,8 @@ def get_highest_word_score(word_list):
             score_pointer = current_score
 
         elif current_score[1] ==  score_pointer[1]:
+            if len(score_pointer[0]) == 10:
+                return score_pointer
             if len(score_pointer[0]) != 10 and len(current_score[0]) == 10:
                 score_pointer = current_score
                 return score_pointer
