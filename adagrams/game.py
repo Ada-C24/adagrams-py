@@ -1,5 +1,4 @@
 from random import randint
-# import random
 
 LETTER_POOL = {
     1: 'A', 2: 'A', 3: 'A', 4: 'A', 5: 'A', 6: 'A', 7: 'A', 8: 'A', 9: 'A',
@@ -103,28 +102,25 @@ def get_highest_word_score(word_list):
     scores_list = [] 
     for word in word_list:
         total_score = score_word(word)
-        scores_list.append(total_score)
-    # print(scores_list)
-    # print(word_list)
-    score_pointer = 0
+        high_score_tuple = (word,total_score)
+        scores_list.append(high_score_tuple) 
+    score_pointer = (word_list[0], score_word(word_list[0])) 
+
     for score in scores_list:
         current_score = score
-        if current_score == score_pointer:
-            if len(word_list[scores_list.index(score)]) == 10:
+        if current_score[1] > score_pointer[1]:
+            score_pointer = current_score
+
+        elif current_score[1] ==  score_pointer[1]:
+            if len(score_pointer[0]) != 10 and len(current_score[0]) == 10:
                 score_pointer = current_score
+                return score_pointer
             
-            elif len(word_list[scores_list.index(score)]) < len(word_list[scores_list.index(score_pointer)]):
-                score_pointer = score
+            elif len(current_score[0]) < len(score_pointer[0]):
+                score_pointer = current_score
             else:
                 continue
-        elif current_score > score_pointer:
-            score_pointer = current_score
         else:
             continue
-    # print(score_pointer)
-        
-    # a_variable_that_shall_not_be_named = ()
-    winning_word_data = (word_list[scores_list.index(score_pointer)],score_pointer)
-    # print(a_variable_that_shall_not_be_named)
-    return winning_word_data
-     
+    return score_pointer
+
