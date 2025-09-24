@@ -57,3 +57,15 @@ def test_uses_available_letters_ignores_case():
     assert uses_available_letters("fad", letters)
     assert uses_available_letters("a", letters)
     assert not uses_available_letters("aA", letters)
+
+def test_to_verify_it_can_return_False_if_missing_a_letter():
+    # Arrange
+    letters = ["D", "G", "X", "X", "E", "F", "X", "H", "I", "J"]
+    word = "DOG"
+
+    #Act
+
+    is_valid = uses_available_letters(word, letters)
+    
+    #Assert
+    assert is_valid == False
