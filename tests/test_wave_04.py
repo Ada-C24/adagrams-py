@@ -125,3 +125,11 @@ def test_get_highest_word_does_not_return_early_after_first_tiebreaker():
     assert isinstance(best_word, tuple)
     assert best_word[0] == "JQ"
     assert best_word[1] == 18
+
+def test_get_highest_word_10_tiles():
+    words = ["AAAAAAAAAA", "QZ"]
+
+    best_word = get_highest_word_score(words)
+
+    assert best_word[0] == "QZ"
+    assert best_word[1] == 20
