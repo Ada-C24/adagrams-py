@@ -1,47 +1,49 @@
 from random import randint
 
-def draw_letters():
+HAND_SIZE = 10
 
-    letters_available = {
-                    1:  {'A': 9},
-                    2:  {'B': 2},
-                    3:  {'C': 2},
-                    4:  {'D': 4},
-                    5:  {'E': 12},
-                    6:  {'F': 2},
-                    7:  {'G': 3},
-                    8:  {'H': 2},
-                    9:  {'I': 9},
-                    10: {'J': 1},
-                    11: {'K': 1},
-                    12: {'L': 4},
-                    13: {'M': 2},
-                    14: {'N': 6},
-                    15: {'O': 8},
-                    16: {'P': 2},
-                    17: {'Q': 1},
-                    18: {'R': 6},
-                    19: {'S': 4},
-                    20: {'T': 6},
-                    21: {'U': 4},
-                    22: {'V': 2},
-                    23: {'W': 2},
-                    24: {'X': 1},
-                    25: {'Y': 2},
-                    26: {'Z': 1}
-    }
+LETTER_POOL = {
+    'A': 9, 
+    'B': 2, 
+    'C': 2, 
+    'D': 4, 
+    'E': 12, 
+    'F': 2, 
+    'G': 3, 
+    'H': 2, 
+    'I': 9, 
+    'J': 1, 
+    'K': 1, 
+    'L': 4, 
+    'M': 2, 
+    'N': 6, 
+    'O': 8, 
+    'P': 2, 
+    'Q': 1, 
+    'R': 6, 
+    'S': 4, 
+    'T': 6, 
+    'U': 4, 
+    'V': 2, 
+    'W': 2, 
+    'X': 1, 
+    'Y': 2, 
+    'Z': 1
+}
+
+def draw_letters():
 
     hand = []
 
-    while len(hand) < 10:
-        picked_letter = randint(1, len(letters_available))
+    letter_pool_list = []
 
-        for num, inner_dict in letters_available.items():
-            if num == picked_letter:
-                for letter, num_of_tiles_available, in inner_dict.items():
-                    if num_of_tiles_available != 0:
-                        hand.append(letter)
-                        inner_dict[letter] = num_of_tiles_available - 1
+    for letter, num_available in LETTER_POOL.items():
+        letter_pool_list.extend(letter * num_available)
+
+    while len(hand) < HAND_SIZE:
+        picked_letter = randint(0, len(letter_pool_list)-1)
+        hand.append(letter_pool_list[picked_letter])
+        letter_pool_list.pop(picked_letter)
 
     return hand
 
@@ -115,21 +117,25 @@ def get_highest_word_score(word_list):
 
     best_word = word_list[0]
     best_score = score_word(word_list[0])
-    winner = (best_word, best_score)
 
     for word in word_list:
         temp_best_word = word
         temp_best_score = score_word(word)
+
         if temp_best_score > best_score:
             best_score = temp_best_score
             best_word = word
-        if temp_best_score == best_score:
-            if len(temp_best_word) < len(best_word) and len(best_word) != 10:
+        #tieBreak
+        elif temp_best_score == best_score:
+            #checking for the smallest word 
+            if len(temp_best_word) == 10 and len(best_word) != 10:
                 best_word = temp_best_word
-                temp_best_score = score_word(temp_best_word)
-            if len(temp_best_word) == 10:
-                winner = (temp_best_word, temp_best_score)
-                break
-        winner = (best_word, best_score)
-    return winner
+                best_score = temp_best_score
+            #if len(word) == 10 then it is the best
+            elif len(temp_best_word) != 10 and len(best_word) != 10:
+                if len(temp_best_word) < len(best_word):
+                    best_word = temp_best_word
+                    best_score = temp_best_score
+
+    return (best_word, best_score)
 
