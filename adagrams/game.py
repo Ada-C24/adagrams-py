@@ -28,53 +28,62 @@ def draw_letters():
     'X': 1, 
     'Y': 2, 
     'Z': 1
-}
+    }
     #make a new list named pool_list
     pool_list = []
-    for key, value in LETTER_POOL.items():
-        for i in range(0,value):
-            pool_list.append(key)
+    for letter, frequency in LETTER_POOL.items():
+        pool_list.extend(letter * frequency)
     
 
     #draw ten times from pool_list randomly and remove the tile from
     #the pool_list
     drawn_list = []
-    total_index = len(pool_list)
-    draw_time = 10
-    for i in range(0,draw_time):
-        index = randint(0,total_index-1)
+    
+    draw_count = 10
+    for i in range(0, draw_count):
+        index = randint(0, len(pool_list) - 1)
         element = pool_list.pop(index)
         drawn_list.append(element)
-        total_index -= 1
-    
-    #check the frequency of letter that is more than that in LETTER_POOL
-    letter_freq = {}
-    for letter in drawn_list:
-        if letter in letter_freq:
-            letter_freq[letter] += 1
-        else:
-            letter_freq[letter] = 1
 
-    
+
     return drawn_list    
 
 def uses_available_letters(word, letter_bank):
-    is_valid = False
-    letters_copy = letter_bank[:]
+    # is_valid = False
+    # letters_copy = letter_bank[:]
     
-    for letter in word.upper():
-        if letter in letters_copy :
-            is_valid  = True
-            letters_copy.remove(letter)
+    # for letter in word.upper():
+    #     if letter in letters_copy :
+    #         is_valid  = True
+    #         letters_copy.remove(letter)
+    #     else:
+    #         return False
+    # return is_valid 
+    # Create a dictionary where keys are the letters in `letter_bank` 
+    # and the values are the count for that letter
+    letter_bank_counts = {}
+    for letter in letter_bank:
+        if letter in letter_bank_counts:
+            letter_bank_counts[letter] += 1
         else:
-            is_valid = False
-    return is_valid 
+            letter_bank_counts[letter] = 1
+
+# Loop over the uppercased version of `word` and check if each letter exists in `letter_bank_counts`
+# if the letter is found and its value is greater than 0, reduce the count in `letter_bank_counts` by one
+# if the letter is not found or the count is 0, return false
+    for letter in word.upper():
+        if letter in letter_bank_counts and letter_bank_counts[letter] > 0:
+            letter_bank_counts[letter] -= 1
+        else:
+            return False
+
+    return True
 
 def score_word(word):
-    if word=="":
+    if word == "":
         return 0
     
-    score=0
+    score = 0
     for letter in word.upper():
         if letter in ["A","E", "I", "O", "U", "L", "N", "R", "S", "T"]:
             score += 1
@@ -106,10 +115,47 @@ def get_highest_word_score(word_list):
             highest_score = score
             best_word = word
         elif score == highest_score and (len(best_word) == 10):
-            pass
-        elif score == highest_score and (len(word)==10 or len(word)<len(best_word)):
+            continue
+        elif score == highest_score and (len(word) == 10 or len(word) < len(best_word)):
             best_word = word
 
-    final_word = (best_word, highest_score)
+    return (best_word, highest_score)
 
-    return final_word
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# def get_highest_word_score(word_list):
+    
+#     dict_score = {}
+#     highest_score=0
+    
+#     for word in word_list:
+#         score=score_word(word)
+#         dict_score[word] = score
+#     for key,value in dict_score.items:
+#         if dict_score.value >highest_score:
+#             hightest_score =dict_score.value
+#             final_word = key
+#         elif dict_score.value == highest_score:
+
+
+    
+        
+
+   
+
+   
