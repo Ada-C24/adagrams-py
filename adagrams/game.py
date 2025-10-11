@@ -63,30 +63,18 @@ def score_word(word):
     word_list = list(word.upper()) #Creates a list of the word's letters in uppercase
     score = 0
 
-    ten_points = ['Q', 'Z']
-    eight_points = ['J', 'X']
-    five_points = ['K']
-    four_points = ['F', 'H', 'V', 'W', 'Y']
-    three_points = ['B', 'C', 'M', 'P']
-    two_points = ['D',  'G']
+    LETTER_POINTS = {
+        'Q': 10, 'Z': 10,
+        'J': 8, 'X': 8,
+        'K': 5,
+        'F': 4, 'H': 4, 'V': 4, 'W': 4, 'Y': 4,
+        'B': 3, 'C': 3, 'M': 3, 'P': 3,
+        'D': 2, 'G': 2,
+        'A': 1, 'E': 1, 'I': 1, 'O': 1, 'U': 1, 'L': 1, 'N': 1, 'R': 1, 'S': 1, 'T': 1
+        }
 
     for letter in word_list:
-        # Scores word by table given using lists (There has to be an easier way but this is all I can think of right now)
-        if letter in ten_points:
-            score += 10
-        elif letter in eight_points:
-            score += 8
-        elif letter in five_points:
-            score += 5
-        elif letter in four_points:
-            score += 4
-        elif letter in three_points:
-            score += 3
-        elif letter in two_points:
-            score += 2
-        else:
-            score += 1
-        
+        score += LETTER_POINTS[letter]
 
         #Adds bonus 8 points if length of word is 7 or higher
     if len(word_list) >= 7:
