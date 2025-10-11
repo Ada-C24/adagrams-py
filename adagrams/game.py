@@ -13,7 +13,7 @@ LETTER_POOL = {
 def create_pool_list():
     pool_list = []
     for letter, number_of_tiles in LETTER_POOL.items():
-        for index in range(0, number_of_tiles):
+        for _ in range(0, number_of_tiles):
             pool_list.append(letter)
     return pool_list
 
