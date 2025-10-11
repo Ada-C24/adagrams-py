@@ -24,7 +24,7 @@ def draw_letters():
     letter_freq = {}
     draw = True
     while draw:
-        letter_index = randint(0, len(pool_list)-1) #Assigns the index of the letter based on random integer
+        letter_index = randint(0, len(pool_list) - 1) #Assigns the index of the letter based on random integer
         letter = pool_list[letter_index] #Accesses the letter at index
 
         if letter in letter_freq and letter_freq[letter] == LETTER_POOL[letter]:
