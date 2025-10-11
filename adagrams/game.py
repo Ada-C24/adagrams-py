@@ -20,7 +20,6 @@ def create_pool_list():
 
 def draw_letters():
     pool_list = create_pool_list()
-    print(f'Letter pool: {pool_list}')
     hand = []
     letter_freq = {}
     draw = True
