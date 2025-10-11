@@ -1,6 +1,6 @@
 from random import randint
 
-LETTERS_POOL = {
+LETTER_POOL = {
     "A":9,"B":2,"C":2,"D":4,
     "E":12,"F":2,"G":3,"H":2,
     "I":9,"J":1,"K":1,"L":4,"M":2,
