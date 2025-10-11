@@ -47,14 +47,14 @@ def uses_available_letters(word, letter_bank):
     word_list = list(word.upper()) # Creates a list of all the letters within the word
     hand = letter_bank.copy() # Creates a copy of letter_bank so it does not get modified
 
-    is_valid = False
+    is_valid = True
 
     for letter in word_list:
         if letter in hand: # If the letter is in the hand
-            is_valid = True #Then it is valid
             hand.remove(letter) #Remove the letter from our available letters to use
         else:
             is_valid = False
+            break
     
     return is_valid
 
