@@ -82,22 +82,46 @@ def score_word(word):
     
     return score
 
+def break_tie(highest_scoring_word_list):
+    highest_word = highest_scoring_word_list[0]
+    for word in highest_scoring_word_list[1:]:
+        if len(highest_word) == 10:
+            continue
+        elif len(word) == 10:
+            highest_word = word
+        elif len(word) < len(highest_word):
+            highest_word = word
+    return highest_word
 
 def get_highest_word_score(word_list):
     highest_word = ''
     highest_score = 0
+    word_list_scores = []
 
+    # Create a list of all the words and their scores
     for word in word_list:
         score = score_word(word)
+        word_list_scores.append((word, score))
+    
+    # Determines the highest word score
+
+    for word, score in word_list_scores:
         if score > highest_score:
-            highest_word = word
             highest_score = score
-        elif score == highest_score:
-            if (len(word) == len(highest_word)) or (len(highest_word) == 10):
-                continue
-            elif len(word) == 10:
-                highest_word = word
-            elif len(word) < len(highest_word):
-                highest_word = word
+    
+    # Adds all of the words with the same highest score to a list
+
+    highest_scoring_words = []
+
+    for word, score in word_list_scores:
+        if score == highest_score:
+            highest_scoring_words.append(word)
+
+    # Checks if there's multiple words with the highest score
+
+    if len(highest_scoring_words) > 1:
+        highest_word = break_tie(highest_scoring_words)
+    else:
+        highest_word = highest_scoring_words[0]          
     
     return highest_word, highest_score
