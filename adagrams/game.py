@@ -44,17 +44,23 @@ def draw_letters():
 
 
 def uses_available_letters(word, letter_bank):
-    word_list = list(word.upper()) # Creates a list of all the letters within the word
+    word_as_list = list(word.upper()) # Creates a list of all the letters within the word
     hand = letter_bank.copy() # Creates a copy of letter_bank so it does not get modified
 
     is_valid = True
 
-    for letter in word_list:
-        if letter in hand: # If the letter is in the hand
-            hand.remove(letter) #Remove the letter from our available letters to use
-        else:
+    # Creating a dictionary that counts the letters in the word
+    letter_freq = {}
+    for letter in hand:
+        letter_freq[letter] = letter_freq.get(letter, 0) + 1
+
+    # Checks if the letters in the word are in the hand
+    for letter in word_as_list:
+        if letter not in letter_freq or letter_freq[letter] == 0: # If the letter is in the hand
             is_valid = False
             break
+        else:
+            letter_freq[letter] -= 1
     
     return is_valid
 
