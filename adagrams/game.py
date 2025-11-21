@@ -1,5 +1,4 @@
 import random
-from random import randint
 
 LETTER_POOL = {
     'A': 9, 
@@ -59,6 +58,10 @@ SCORE_CHART = {
     'Z': 10
 }
 
+HAND_SIZE = 10
+BONUS_THRESHOLD = 7
+BONUS_POINTS = 8
+
 def draw_letters():
     single_letter_list = []
     total_letter_list = []
@@ -72,7 +75,7 @@ def draw_letters():
     # print(total_letter_list) 
 
     # use random number as index and pop a letter and return a hand
-    while count < 10:
+    while count < HAND_SIZE:
         letter_index = random.randint(0, len(total_letter_list) - 1)    
         single_letter = total_letter_list.pop(letter_index)
         hand.append(single_letter)
@@ -82,13 +85,14 @@ def draw_letters():
     return hand
 
 def uses_available_letters(word, letter_bank):
+    letter_bank_copy = {}
+    for letter in letter_bank:
+        letter_bank_copy[letter] = letter_bank_copy.get(letter, 0) + 1
 
-    letter_bank_copy = letter_bank[:]
     word_upper = word.upper()
-
     for char in word_upper:
-        if char in letter_bank_copy:
-            letter_bank_copy.remove(char)
+        if letter_bank_copy.get(char, 0) > 0:
+            letter_bank_copy[char] -= 1
 
         else:
             return False
@@ -99,24 +103,25 @@ def score_word(word):
     score = 0
     for char in word.upper():
         if char in SCORE_CHART:
-            score += SCORE_CHART[char]
+            score += SCORE_CHART.get(char, 0)
 
-    if len(word) >= 7 and len(word) <= 10:
-        score += 8
+    if BONUS_THRESHOLD <= len(word) <= HAND_SIZE:
+        score += BONUS_POINTS
 
     return score
 
 def get_highest_word_score(word_list):
     highest_score = 0
+    highest_word = word_list[0]
     for word in word_list:
         score = score_word(word)    
         if score > highest_score:
             highest_score = score
             highest_word = word
         elif score == highest_score:
-            if len(word) < len(highest_word) and len(word) !=10 and len(highest_word) != 10:
+            if len(word) < len(highest_word) and len(word) != HAND_SIZE and len(highest_word) != HAND_SIZE:
                 highest_word = word
-            elif len(word) == 10 and len(highest_word) != 10:
+            elif len(word) == HAND_SIZE and len(highest_word) != HAND_SIZE:
                 highest_word = word
             
     return highest_word, highest_score
