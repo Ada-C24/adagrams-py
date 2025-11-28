@@ -1,139 +1,132 @@
-from random import randint
+from random import sample
 
 LETTER_POOL = {
-    'A': 9, 
-    'B': 2, 
-    'C': 2, 
-    'D': 4, 
-    'E': 12, 
-    'F': 2, 
-    'G': 3, 
-    'H': 2, 
-    'I': 9, 
-    'J': 1, 
-    'K': 1, 
-    'L': 4, 
-    'M': 2, 
-    'N': 6, 
-    'O': 8, 
-    'P': 2, 
-    'Q': 1, 
-    'R': 6, 
-    'S': 4, 
-    'T': 6, 
-    'U': 4, 
-    'V': 2, 
-    'W': 2, 
-    'X': 1, 
-    'Y': 2, 
-    'Z': 1
+    "A": 9,
+    "B": 2,
+    "C": 2,
+    "D": 4,
+    "E": 12,
+    "F": 2,
+    "G": 3,
+    "H": 2,
+    "I": 9,
+    "J": 1,
+    "K": 1,
+    "L": 4,
+    "M": 2,
+    "N": 6,
+    "O": 8,
+    "P": 2,
+    "Q": 1,
+    "R": 6,
+    "S": 4,
+    "T": 6,
+    "U": 4,
+    "V": 2,
+    "W": 2,
+    "X": 1,
+    "Y": 2,
+    "Z": 1,
 }
 
-def draw_letters():
-    pool_list = []
+LETTER_SCORES = {
+    "A": 1, "E": 1, "I": 1, "O": 1, "U": 1,
+    "L": 1, "N": 1, "R": 1, "S": 1, "T": 1,
+    "D": 2, "G": 2,
+    "B": 3, "C": 3, "M": 3, "P": 3,
+    "F": 4, "H": 4, "V": 4, "W": 4, "Y": 4,
+    "K": 5,
+    "J": 8, "X": 8,
+    "Q": 10, "Z": 10,
+}
 
+def build_letter_pool():
+    """Equivalente ao buildLetterPool do JS."""
+    pool = []
     for letter, qty in LETTER_POOL.items():
-        for _ in range(qty):
-            pool_list.append(letter)  
+        pool.extend([letter] * qty)
+    return pool
 
-    hand = []
-    for _ in range(10):
-        idx = randint(0, len(pool_list) -1)
-        hand.append(pool_list.pop(idx))
 
-    return hand
+def create_freq_map(iterable):
+    """Equivalente ao createFreqMap do JS."""
+    freq_map = {}
+    for item in iterable:
+        item = item.upper()
+        if item in freq_map:
+            freq_map[item] += 1
+        else:
+            freq_map[item] = 1
+    return freq_map
+
+
+def create_word_score_objects(words):
+    return [{"word": word, "score": score_word(word)} for word in words]
+
+def get_max_score(word_score_objects):
+    if not word_score_objects:
+        return 0
+    return max(obj["score"] for obj in word_score_objects)
+
+
+def get_tied_words(words):
+
+    word_score_objects = create_word_score_objects(words)
+    high_score = get_max_score(word_score_objects)
+    tied_words = [
+        obj for obj in word_score_objects
+        if obj["score"] == high_score
+    ]
+    return tied_words
+
+
+def draw_letters():
+    pool_list = build_letter_pool()
+    return sample(pool_list, 10)
 
 
 def uses_available_letters(word, letter_bank):
-    counts = {}
-    for ch in letter_bank:
-        ch = ch.upper()
-        if ch in counts:
-            counts[ch] += 1
-        else:
-            counts[ch] = 1
+    word_freq_map = create_freq_map(word)
+    hand_freq_map = create_freq_map(letter_bank)
 
-    for ch in word.upper():
-        if ch not in counts or counts[ch] == 0:
+    for letter, count in word_freq_map.items():
+        if letter not in hand_freq_map or count > hand_freq_map[letter]:
             return False
-        counts[ch] -= 1
     return True
 
+
 def score_word(word):
-    if word == "":
+    if not word:
         return 0
-    
-    one = "AEIOULNRSTT"
-    two = "DG"
-    three = "BCMP"
-    four = "FHVWY"
-    five = "K"
-    eight = "JX"
-    ten = "QZ"
 
     total = 0
     for ch in word.upper():
-        if ch in one:
-            total += 1
-        elif ch in two:
-            total += 2
-        elif ch in three:
-            total += 3
-        elif ch in four:
-            total += 4
-        elif ch in five:
-            total += 5
-        elif ch in eight:
-            total += 8
-        elif ch in ten:
-            total += 10
-        else:
-            total += 0
+        total += LETTER_SCORES.get(ch, 0)
 
-    length = 0 
-    for _ in word:
-        length+= 1
-    if length >= 7 and length <= 10:
+    if len(word) >= 7:
         total += 8
 
     return total
 
+
 def get_highest_word_score(word_list):
     if not word_list:
         return ("", 0)
-    
-    best_word = None
-    best_score = -1
-    best_len = 0
-    best_index = -1
 
-    i = 0
-    while i < len(word_list):
-        word = word_list[i]
-        score = score_word(word)
-        wlen = len(word)
+    tied_words = get_tied_words(word_list)
 
-        if score > best_score:
-            best_word = word
-            best_score = score
-            best_len = wlen
-            best_index = i
+    if len(tied_words) == 1:
+        best = tied_words[0]
+        return (best["word"], best["score"])
 
-        elif score == best_score:
-            if wlen == 10 and best_len != 10:
-                best_word = word 
-                best_len = wlen
-                best_index = i
-            elif best_len == 10 and wlen != 10:
-                pass
-            else:
-                if wlen < best_len:
-                    best_word = word 
-                    best_len = wlen
-                    best_index = i
-                elif wlen == best_len:
-                    pass
+    best = tied_words[0]
+    for candidate in tied_words:
+        word_len = len(candidate["word"])
+        best_len = len(best["word"])
 
-        i += 1
+        if word_len == 10 and best_len != 10:
+            best = candidate
+        elif best_len != 10 and word_len < best_len:
+            best = candidate
 
-    return (best_word, best_score)
+    return (best["word"], best["score"])
